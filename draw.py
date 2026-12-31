@@ -24,7 +24,7 @@ SHOCKS = [sim.BEATS[k] for k in scene.HITS]
 
 def wide():
     """A 16:10 picture without the code panel, for a web page."""
-    global W, H, PIC, HALF, MID, HUB, PANEL, SIDE
+    global W, H, PIC, HALF, MID, HUB, PANEL, SIDE; scene.WIDE = True             # so a scene can frame itself differently
     W, H, PIC, HALF, MID, HUB, PANEL, SIDE = 1280, 800, 800, 372., 392., (640, 800), False, (30, 34, 21, 15)
 
 

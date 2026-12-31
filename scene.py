@@ -311,6 +311,7 @@ def stand(name, u):
 # ================ LOOKS: nothing below this line reruns the physics, so camera and sound changes are quick ================
 
 RUMBLE = ("spiral",)                           # the camera trembles
+WIDE = False                                   # draw.py turns this on for the web clip
 COVER = .80                                    # second to use for the cover
 ICE, BONE = (.30, .78, 1.75), (.80, .95, 1.15)
 
@@ -334,6 +335,8 @@ def camera(t):
     pitch = keys(t, (1.10, 0), (1.9, 5), (2.4, 0), (3.5, 10), (4.5, 0), (6.50, 0), (7.4, 3), (7.9, 10), (8.7, 0))
     roll = keys(t, (1.10, 0), (1.18, -3), (1.50, 0), (1.56, 4), (1.95, 0), (3.6, -6), (4.5, 0), (6.50, 0), (6.6, 2), (7.3, 0))
     zoom = keys(t, (0, 1.), (.45, 1.05), (.62, 1.18), (.84, 1.24), (1.08, .98), (1.95, 1.06), (2.05, 1.), (2.75, 1.03), (3.9, 1.12), (4.5, .98), (5.22, 1.16), (5.50, 1.20), (5.97, 1.20), (6.50, 1.32), (6.56, .92), (7.4, 1.0), (7.9, .92), (8.8, 1.))
+    if WIDE:                                   # the wide picture is less tall, so the face needs more room
+        zoom *= keys(t, (5.2, 1.), (5.5, .86), (6.49, .86), (6.56, 1.))
     return yaw, pitch, roll, zoom
 
 
